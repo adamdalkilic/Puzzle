@@ -135,13 +135,21 @@
       solvedGroups.add(groups[0]);
       status.textContent = `Correct! Group: ${groups[0]}`;
       selected = [];
+      renderGrid();
+
+      if (solvedGroups.size === 4) {
+        // Delay before showing final win message
+        setTimeout(() => {
+          status.textContent = "You found all groups! 🎉";
+        }, 1200);
+      }
     } else {
       mistakes++;
       status.textContent = `Wrong! Mistakes: ${mistakes}/${maxMistakes}`;
       selected = [];
+      renderGrid();
+      checkGameOver();
     }
-    renderGrid();
-    checkGameOver();
   }
 
   function deselectAll() {
@@ -150,9 +158,7 @@
   }
 
   function checkGameOver() {
-    if (solvedGroups.size === 4) {
-      status.textContent = "You found all groups! 🎉";
-    } else if (mistakes >= maxMistakes) {
+    if (mistakes >= maxMistakes) {
       status.textContent = "Game over!";
     }
   }
